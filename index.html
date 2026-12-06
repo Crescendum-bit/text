@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《部落與彎刀》Workshop Mod 3112931795 — AI 語意化結構知識庫 (AI-Readable Semantic Manifest)</title>
+  <meta name="description" content="專為 AI / LLM 讀取與解析設計的《部落與彎刀》(Steam AppID: 1094520) 工作坊模組 3112931795 檔案清單與資產結構知識庫，包含完整目錄分類、Lua API 清單、立繪主題索引與結構化上下文匯出。" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'Monaco', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              950: '#0b1120',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter, Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD: Machine-Readable Knowledge Graph for Crawlers & LLMs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sands of Salzaar Workshop Mod 3112931795",
+        "alternateName": "部落與彎刀 Steam 創意工坊模組 3112931795",
+        "applicationCategory": "GameMod",
+        "operatingSystem": "Windows",
+        "identifier": "3112931795",
+        "isPartOf": {
+          "@type": "VideoGame",
+          "name": "Sands of Salzaar (部落與彎刀)",
+          "identifier": "1094520"
+        },
+        "storageRequirements": "~115.2 MB (Top ~600 files >= 0.04 MB)"
+      },
+      {
+        "@type": "Dataset",
+        "name": "Mod 3112931795 PowerShell File Inventory (Size >= 0.04 MB)",
+        "description": "PowerShell sorted directory listing (descending by Size_MB from 100.2 MB to 0.04 MB, ~600 records) of Steam Workshop item 3112931795 for Sands of Salzaar.",
+        "keywords": ["Sands of Salzaar", "部落與彎刀", "1094520", "3112931795", "xLua", "FairyGUI", "Unity AssetBundle", "Character Portraits"],
+        "variableMeasured": ["Extension", "Size_MB", "FullName"],
+        "comment": "Data Caveats: (1) Truncated at Size_MB >= 0.04 MB; critical config files (<40KB such as .xlsx, .xml, small .lua) are omitted. (2) Long paths truncated with '...' due to PowerShell Format-Table width limits."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Embedded AI Structured Manifest: Single-Source-of-Truth JSON for Programmatic/LLM Extraction -->
+  <script id="ai-structured-manifest" type="application/json">
+  {
+    "schema_version": "1.0.0",
+    "target_game": {
+      "name_zh": "部落與彎刀",
+      "name_en": "Sands of Salzaar",
+      "steam_app_id": "1094520",
+      "engine": "Unity (xLua + FairyGUI + HanFramework)"
+    },
+    "mod_metadata": {
+      "workshop_id": "3112931795",
+      "root_path": "E:\\SteamLibrary\\steamapps\\workshop\\content\\1094520\\3112931795\\",
+      "captured_file_count": 600,
+      "captured_total_size_mb": 115.18,
+      "size_range_mb": { "max": 100.2, "min": 0.04 }
+    },
+    "data_caveats": [
+      {
+        "code": "SIZE_TRUNCATION_0_04_MB",
+        "severity": "HIGH",
+        "title": "檔案大小截斷（0.04 MB 下限）",
+        "description": "清單依 Size_MB 降序排列並止於 0.04 MB（約 40 KB）。所有小於 40 KB 的關鍵遊戲邏輯配置表（如 .xlsx 數值表、.xml 技能/角色/任務定義檔、中小型 .lua 業務腳本）未包含在此清單片段中。"
+      },
+      {
+        "code": "PATH_WIDTH_TRUNCATION",
+        "severity": "MEDIUM",
+        "title": "PowerShell Format-Table 寬度截斷",
+        "description": "原始輸出受限於終端機欄位寬度，較長的 FullName 路徑末尾以 '...' 省略，部分子目錄與完整檔名需依命名規律推斷或重新匯出。"
+      }
+    ],
+    "extension_summary": [
+      { "ext": ".bundle", "count": 1, "total_mb": 100.20, "primary_location": "_StreamingAssets\\", "role": "Unity 主要打包資源（模型、貼圖、音訊或預製件）" },
+      { "ext": ".json", "count": 1, "total_mb": 0.30, "primary_location": "_MD5List.json", "role": "Mod 檔案完整性雜湊校驗清單" },
+      { "ext": ".manifest", "count": 1, "total_mb": 0.21, "primary_location": "_StreamingAssets\\", "role": "Unity AssetBundle 依賴與資源清單" },
+      { "ext": ".bytes", "count": 1, "total_mb": 0.04, "primary_location": "RES\\UIRes\\UIplastic_fui.bytes", "role": "FairyGUI 二進位介面佈局定義檔" },
+      { "ext": ".lua", "count": 58, "total_mb": 3.18, "primary_location": "RES\\LuaScripts\\BlywdApi\\", "role": "《部落與彎刀》xLua / C# / UnityEngine / HanFramework 開發 API 綁定與智能提示定義檔" },
+      { "ext": ".png / .jpg", "count": 538, "total_mb": 11.25, "primary_location": "RES\\ & 根目录", "role": "角色立繪（擴展、漢家、火影、勃蘭登堡、女流之輩、原版高清化）、Mini 頭像、UI 圖集與裝備圖示" }
+    ],
+    "lua_api_modules": {
+      "base_path": "RES\\LuaScripts\\BlywdApi\\",
+      "file_count": 58,
+      "size_range_mb": "0.04 - 0.17 MB",
+      "namespaces": [
+        { "group": "核心腳本橋接 (xLua / C#)", "modules": ["XLua", "CSharp", "System", "CSGlobal", "UnityEngine"] },
+        { "group": "遊戲引擎與框架 (HanFramework)", "modules": ["HanFramework", "Battle", "GameCore", "UI", "Data"] },
+        { "group": "第三方組件與 UI 系統", "modules": ["FairyGUI", "DG.Tweening (DOTween)", "UniRx", "LeanCloud"] }
+      ]
+    },
+    "portrait_taxonomy": [
+      {
+        "category": "扩展立绘_女",
+        "path_pattern": "RES\\...\\扩展立绘_女\\DLwu*.png",
+        "prefix_examples": ["DLwu...", "DLwuman..."],
+        "max_size_mb": 1.16,
+        "description": "大型擴展女性角色立繪庫（數量最多、單檔體積最大，涵蓋數百位自定義女角）"
+      },
+      {
+        "category": "扩展立绘_男",
+        "path_pattern": "RES\\...\\扩展立绘_男\\DLma*.png",
+        "prefix_examples": ["DLma...", "DLman..."],
+        "max_size_mb": 0.55,
+        "description": "大型擴展男性角色立繪庫（與擴展女角對應之自定義男角立繪）"
+      },
+      {
+        "category": "汉家立绘_女",
+        "path_pattern": "RES\\...\\汉家立绘_女\\*.png",
+        "named_characters": ["公孙", "李佩", "曲玉", "张月", "巫锦", "玉真", "追影", "唐婉", "枕徽", "白衣", "季璘", "李香", "桃花", "上官", "屈心", "椿岁", "铃兰", "小师", "凌雪", "霓裳", "杨妙", "赵妽", "西域", "柳如", "薛涛", "寒烟", "纪怜", "翠袖", "银珊", "应怜", "方情", "小怜", "邢若", "严乐", "女主", "素玉"],
+        "description": "漢家松鼠旗下《漢家江湖》/《部落與彎刀》經典女性角色立繪合集"
+      },
+      {
+        "category": "汉家立绘_男",
+        "path_pattern": "RES\\...\\汉家立绘_男\\*.png",
+        "named_characters": ["男主", "张少", "檀道", "萧无", "李白", "辛弃", "耶律", "杨志", "萨布", "应稷", "苏轼", "王维", "张良", "陆游", "托雷", "田文", "刘武", "林冲", "叶雨", "慕容", "文天", "桑路", "花镜", "黄飞", "惹尘", "白楚"],
+        "description": "漢家松鼠經典男性角色與歷史武俠人物立繪合集"
+      },
+      {
+        "category": "火影忍者_男 & 火影忍者_女",
+        "path_pattern": "RES\\...\\火影忍者_男\\ & 火影忍者_女\\",
+        "prefix_examples": ["HYSm...", "HYYm...", "HYSw...", "HYYw..."],
+        "related_assets": ["RES\\Items\\火影模型_男", "RES\\Items\\火影模型_女"],
+        "description": "火影忍者聯動角色立繪（青年/少年/成年差分）與對應 3D 模型貼圖"
+      },
+      {
+        "category": "勃兰登堡_清 & 勃兰登堡_民",
+        "path_pattern": "RES\\...\\勃兰登堡_清\\ & 勃兰登堡_民\\",
+        "prefix_examples": ["aman...", "xihe...", "quyu...", "tian...", "witc...", "jiny...", "yuny...", "shal...", "yesi...", "shen...", "anho...", "gong..."],
+        "description": "勃蘭登堡系列主題立繪（清裝/宮廷與民間服飾雙分支）"
+      },
+      {
+        "category": "女流之辈_全",
+        "path_pattern": "RES\\...\\女流之辈_全\\*.png",
+        "prefix_examples": ["quyu...", "anho...", "xihe...", "jiny...", "huix...", "tarv...", "tian...", "gong...", "tike...", "luow...", "aman...", "ling...", "ayue..."],
+        "description": "《女流之輩》主題全角色立繪套組"
+      },
+      {
+        "category": "原版立绘_女 & 原版立绘_男",
+        "path_pattern": "RES\\...\\原版立绘_女\\ & 原版立绘_男\\",
+        "description": "《部落與彎刀》原版基礎角色之高清重繪或美化替換立繪"
+      },
+      {
+        "category": "Mini (頭像縮圖)",
+        "path_pattern": "RES\\...\\Mini\\DLwuman_*.png & DLman_*.png",
+        "id_ranges": { "DLwuman": "1 ~ 327", "DLman": "1 ~ 113" },
+        "description": "對話框與隊伍欄用小型角色頭像縮圖（女性編號 1~327，男性編號 1~113）"
+      }
+    ],
+    "other_notable_assets": [
+      { "path": "preview.jpg", "type": "Image", "description": "Steam 創意工坊模組封面預覽圖" },
+      { "path": "RES\\UIRes\\UIplastic_atlas0.png", "type": "UI Atlas", "description": "FairyGUI 自定義介面貼圖集（搭配 UIplastic_fui.bytes）" },
+      { "path": "RES\\Items\\武器类型_原\\00_无.jpg ~ 10_杖.jpg", "type": "Item Icons", "description": "11 種基礎武器分類圖示（無武器至法杖）" },
+      { "path": "RES\\Items\\火影模型_男 & 火影模型_女", "type": "Model Textures", "description": "火影忍者角色戰鬥/地圖 3D 模型貼圖資源" }
+    ]
+  }
+  </script>
+
+  <style>
+    /* 針對語意化標籤與列印/AI 提取進行微調，保持 DOM 乾淨無多餘裝飾 */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    .tab-active {
+      border-bottom-width: 2px;
+    }
+    /* 自訂捲軸以保持桌面與行動端視覺清爽 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.65);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+
+  <!-- 頂部全域導覽與識別標題區 -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center font-mono font-bold text-sm shrink-0 shadow-sm">
+          AI·KB
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+              《部落與彎刀》Mod <code class="font-mono text-indigo-600 dark:text-indigo-400">3112931795</code> 語意化結構知識庫
+            </h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              AI-Readable Schema v1.0
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5 break-all">
+            Steam AppID: <strong class="text-slate-700 dark:text-slate-300">1094520</strong> | Root: <span id="header-root-path">E:\SteamLibrary\steamapps\workshop\content\1094520\3112931795\</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 快捷操作工具列 -->
+      <div class="flex items-center gap-2 self-end md:self-auto">
+        <button id="btn-quick-copy-xml" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          <span>一鍵複製 AI Context (XML)</span>
+        </button>
+        <button id="btn-theme-toggle" type="button" aria-label="切換深淺色主題" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition cursor-pointer">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全域訊息通知條 (取代 alert) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-lg border border-slate-700 dark:border-slate-300 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 dark:bg-emerald-600 shrink-0"></span>
+    <span id="toast-message">已複製到剪貼簿</span>
+  </div>
+
+  <!-- 主要語意內容容器 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 區塊 1：AI Context Header — 核心識別指標與資料判讀須知 -->
+    <section aria-labelledby="context-header-title" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="context-header-title" class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+          <span>01 / AI Context Header &amp; Data Caveats</span>
+          <span class="text-xs font-normal normal-case text-slate-400">（供 LLM 優先讀取之元資料與資料邊界聲明）</span>
+        </h2>
+        <span id="dataset-source-badge" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+          資料來源：預設內建清單 (~600 筆, ≥ 0.04 MB)
+        </span>
+      </div>
+
+      <!-- 四大核心統計卡片 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <article class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">目標遊戲 / 引擎架構</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-slate-900 dark:text-white">部落與彎刀 (1094520)</div>
+          <div class="mt-1 text-xs font-mono text-indigo-600 dark:text-indigo-400">Unity · xLua · FairyGUI</div>
+        </article>
+
+        <article class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">工作坊模組 ID</div>
+          <div class="mt-1 text-base sm:text-lg font-bold font-mono text-slate-900 dark:text-white">3112931795</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">大型綜合擴展與立繪包</div>
+        </article>
+
+        <article class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">已擷取檔案數 / 總體積</div>
+          <div class="mt-1 text-base sm:text-lg font-bold font-mono text-slate-900 dark:text-white">
+            <span id="stat-file-count">~600</span> <span class="text-xs font-normal text-slate-500">files</span> / <span id="stat-total-size">115.18</span> <span class="text-xs font-normal text-slate-500">MB</span>
+          </div>
+          <div class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400" id="stat-size-range">範圍：100.20 MB → 0.04 MB</div>
+        </article>
+
+        <article class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">核心資源組成</div>
+          <div class="mt-1 text-base sm:text-lg font-bold text-slate-900 dark:text-white">1 Bundle + 58 Lua + 538 圖檔</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">含 9 大角色立繪分類庫</div>
+        </article>
+      </div>
+
+      <!-- 關鍵資料判讀須知 (Data Caveats) -->
+      <div id="data-caveats-box" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+        <article class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 flex gap-3">
+          <div class="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <h3 class="font-bold text-amber-900 dark:text-amber-200">
+              AI 判讀須知 1：檔案大小截斷（Size_MB &lt; 0.04 MB 尚未列出）
+            </h3>
+            <p class="text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+              原始清單依 <code class="font-mono bg-amber-100 dark:bg-amber-900/60 px-1 rounded">Size_MB</code> 降序排列並止於 <strong>0.04 MB (40 KB)</strong>。因此小於 40 KB 的關鍵配置檔（如 <code class="font-mono">.xlsx</code> 數值表、<code class="font-mono">.xml</code> 技能/角色定義檔、小型 <code class="font-mono">.lua</code> 業務腳本）尚未出現在此清單片段中。
+            </p>
+          </div>
+        </article>
+
+        <article class="p-4 rounded-xl bg-sky-50/90 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 flex gap-3">
+          <div class="shrink-0 mt-0.5 text-sky-600 dark:text-sky-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1">
+            <h3 class="font-bold text-sky-900 dark:text-sky-200">
+              AI 判讀須知 2：PowerShell 欄位寬度截斷（末尾 <code class="font-mono">...</code> 省略）
+            </h3>
+            <p class="text-sky-800/90 dark:text-sky-300/90 leading-relaxed">
+              原始資料由 PowerShell <code class="font-mono bg-sky-100 dark:bg-sky-900/60 px-1 rounded">Format-Table</code> 匯出，長路徑與檔名末尾以 <code class="font-mono">...</code> 截斷。可於「分頁三」匯入 <code class="font-mono">Export-Csv</code> 完整清單進行無損還原。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 區塊 2：三大互動檢視分頁導覽 (Semantic Nav Tabs) -->
+    <nav aria-label="知識庫檢視分頁" class="border-b border-slate-200 dark:border-slate-800 flex overflow-x-auto gap-1 sm:gap-2">
+      <button type="button" role="tab" aria-selected="true" data-tab="tab-taxonomy" class="tab-btn tab-active px-4 py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 transition cursor-pointer">
+        1. AI 結構化目錄與資源分類總覽
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tab-export" class="tab-btn px-4 py-3 text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition cursor-pointer">
+        2. AI 專用上下文匯出 (XML / JSON / Prompt)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tab-explorer" class="tab-btn px-4 py-3 text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition cursor-pointer">
+        3. 可篩選檔案明細與本地匯入解析器
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁一：AI 結構化目錄與資源分類總覽 (Semantic Directory & Asset Taxonomy) -->
+    <!-- ===================================================================== -->
+    <section id="tab-taxonomy" class="tab-panel space-y-6">
+
+      <!-- 1.1 副檔名統計總表 (標準語意化 Table，方便 AI 爬蟲與 HTML-to-Markdown 解析) -->
+      <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <header class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">副檔名與架構層級統計表（Extension &amp; Architecture Summary）</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">按檔案類型彙整 Mod 3112931795 在 0.04 MB 以上區間之資源分佈與引擎用途</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Semantic &lt;table&gt; Ready</span>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <th scope="col" class="py-3 px-4 font-semibold">副檔名 (Extension)</th>
+                <th scope="col" class="py-3 px-4 font-semibold text-right">檔案數量</th>
+                <th scope="col" class="py-3 px-4 font-semibold text-right">合計大小 (MB)</th>
+                <th scope="col" class="py-3 px-4 font-semibold">主要存放路徑 / 代表檔案</th>
+                <th scope="col" class="py-3 px-4 font-semibold">引擎定位與語意說明</th>
+              </tr>
+            </thead>
+            <tbody id="ext-summary-tbody" class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-400">.bundle</td>
+                <td class="py-3 px-4 font-mono text-right">1</td>
+                <td class="py-3 px-4 font-mono text-right font-semibold">100.20 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">_StreamingAssets\na#3f7omh61tl...</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Unity 主要打包資源包（佔總體積 87%，內含編譯後模型、場景、音效或預製件）</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-400">.json</td>
+                <td class="py-3 px-4 font-mono text-right">1</td>
+                <td class="py-3 px-4 font-mono text-right">0.30 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">_MD5List.json</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Mod 全檔案 MD5 雜湊校驗清單（可用於反推完整檔案路徑列表）</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-400">.manifest</td>
+                <td class="py-3 px-4 font-mono text-right">1</td>
+                <td class="py-3 px-4 font-mono text-right">0.21 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">_StreamingAssets\na#3f7omh61tl...</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">Unity AssetBundle 資產清單與依賴關係中繼檔</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-400">.bytes</td>
+                <td class="py-3 px-4 font-mono text-right">1</td>
+                <td class="py-3 px-4 font-mono text-right">0.04 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">RES\UIRes\UIplastic_fui.bytes</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">FairyGUI 二進位介面佈局與元件描述檔（搭配 UIplastic_atlas0.png 使用）</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-emerald-600 dark:text-emerald-400">.lua</td>
+                <td class="py-3 px-4 font-mono text-right">58</td>
+                <td class="py-3 px-4 font-mono text-right">~3.18 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">RES\LuaScripts\BlywdApi\*.lua</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">《部落與彎刀》xLua / C# / UnityEngine / HanFramework 開發 API 綁定與智能提示定義檔（0.04~0.17 MB）</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td class="py-3 px-4 font-mono font-semibold text-amber-600 dark:text-amber-400">.png / .jpg</td>
+                <td class="py-3 px-4 font-mono text-right">&gt; 530</td>
+                <td class="py-3 px-4 font-mono text-right">~11.25 MB</td>
+                <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">RES\... (立繪、Mini頭像、Items、UIRes) &amp; preview.jpg</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-300">角色立繪庫（0.04~2.00 MB）、UI 圖集、武器類型圖示（00_无~10_杖）、火影 3D 模型貼圖與工坊預覽圖</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 1.2 雙欄架構：左側「角色立繪主題分類目錄樹 (<details>)」，右側「Lua API 模組與功能資產索引」 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- 左側 7 欄：角色立繪主題分類結構 (<details> 可折疊語意樹) -->
+        <article class="lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">角色立繪主題分類目錄樹（Character Portrait Taxonomy）</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">採用標準 HTML5 <code class="font-mono">&lt;details&gt;</code> 語意結構，涵蓋 9 大立繪與頭像分類</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-expand-all" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer">全部展開</button>
+              <button type="button" id="btn-collapse-all" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition cursor-pointer">全部收合</button>
+            </div>
+          </div>
+
+          <div id="portrait-tree-container" class="space-y-2.5">
+            <!-- 1. 扩展立绘_女 & 扩展立绘_男 -->
+            <details open class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>扩展立绘_女 &amp; 扩展立绘_男</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">主力擴展庫</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">Max 1.16 MB / 0.55 MB</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-200/70 dark:border-slate-800">
+                <ul class="list-disc list-inside space-y-1">
+                  <li><strong class="text-slate-800 dark:text-slate-200">扩展立绘_女</strong>：檔名以 <code class="font-mono text-indigo-600 dark:text-indigo-400">DLwu...</code> 為前綴，單檔最大達 <strong>1.16 MB</strong>，為本 Mod 數量最多、解析度最高之女性角色立繪合集。</li>
+                  <li><strong class="text-slate-800 dark:text-slate-200">扩展立绘_男</strong>：檔名以 <code class="font-mono text-indigo-600 dark:text-indigo-400">DLma...</code> 為前綴，單檔最大達 <strong>0.55 MB</strong>，對應男性自定義角色立繪。</li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- 2. 汉家立绘_女 -->
+            <details open class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>汉家立绘_女（漢家松鼠經典女性角色）</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">36+ 具名角色</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-200/70 dark:border-slate-800">
+                <p>收錄《漢家江湖》與《部落與彎刀》經典女性角色立繪，包含以下角色前綴：</p>
+                <div class="flex flex-wrap gap-1.5 font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">公孙</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">李佩</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">曲玉</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">张月</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">巫锦</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">玉真</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">追影</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">唐婉</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">枕徽</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">白衣</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">季璘</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">李香</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">桃花</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">上官</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">屈心</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">椿岁</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">铃兰</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">小师</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">凌雪</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">霓裳</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">杨妙</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">赵妽</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">西域</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">柳如</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">薛涛</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">寒烟</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">纪怜</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">翠袖</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">银珊</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">应怜</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">方情</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">小怜</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">邢若</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">严乐</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">女主</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">素玉</span>
+                </div>
+              </div>
+            </details>
+
+            <!-- 3. 汉家立绘_男 -->
+            <details open class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>汉家立绘_男（漢家松鼠經典男性角色）</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">26+ 具名角色</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-200/70 dark:border-slate-800">
+                <div class="flex flex-wrap gap-1.5 font-mono">
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">男主</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">张少</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">檀道</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">萧无</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">李白</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">辛弃</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">耶律</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">杨志</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">萨布</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">应稷</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">苏轼</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">王维</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">张良</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">陆游</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">托雷</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">田文</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">刘武</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">林冲</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">叶雨</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">慕容</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">文天</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">桑路</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">花镜</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">黄飞</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">惹尘</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">白楚</span>
+                </div>
+              </div>
+            </details>
+
+            <!-- 4. 火影忍者_男 & 火影忍者_女 -->
+            <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>火影忍者_男 &amp; 火影忍者_女</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">含 3D 模型聯動</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">HYSm / HYYm / HYSw / HYYw</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 border-t border-slate-200/70 dark:border-slate-800">
+                <p><strong>火影忍者_男</strong>：前綴包含 <code class="font-mono">HYSm...</code>（少年/青年版）、<code class="font-mono">HYYm...</code>（成年/疾風傳版）。</p>
+                <p><strong>火影忍者_女</strong>：前綴包含 <code class="font-mono">HYSw...</code>、<code class="font-mono">HYYw...</code>。</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">關聯資源：另於 <code class="font-mono">RES\Items\火影模型_男</code> 與 <code class="font-mono">火影模型_女</code> 附帶對應之戰鬥/大世界模型貼圖。</p>
+              </div>
+            </details>
+
+            <!-- 5. 勃兰登堡_清 & 勃兰登堡_民 -->
+            <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>勃兰登堡_清 &amp; 勃兰登堡_民</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">雙服飾系列</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs text-slate-600 dark:text-slate-300 space-y-2 border-t border-slate-200/70 dark:border-slate-800">
+                <p><strong class="text-slate-800 dark:text-slate-200">勃兰登堡_清</strong>：<code class="font-mono">aman...</code>、<code class="font-mono">xihe...</code>、<code class="font-mono">quyu...</code>、<code class="font-mono">tian...</code>、<code class="font-mono">witc...</code>、<code class="font-mono">jiny...</code>、<code class="font-mono">yuny...</code>、<code class="font-mono">shal...</code>、<code class="font-mono">yesi...</code></p>
+                <p><strong class="text-slate-800 dark:text-slate-200">勃兰登堡_民</strong>：<code class="font-mono">shen...</code>、<code class="font-mono">anho...</code>、<code class="font-mono">gong...</code></p>
+              </div>
+            </details>
+
+            <!-- 6. 女流之辈_全 -->
+            <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>女流之辈_全</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">13 組角色前綴</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-800">
+                <p class="font-mono leading-relaxed">
+                  quyu... · anho... · xihe... · jiny... · huix... · tarv... · tian... · gong... · tike... · luow... · aman... · ling... · ayue...
+                </p>
+              </div>
+            </details>
+
+            <!-- 7. 原版立绘_女 & 原版立绘_男 -->
+            <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>原版立绘_女 &amp; 原版立绘_男</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">原版角色高清替換</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-800">
+                針對《部落與彎刀》原版登場 NPC 與可招募英雄進行的高清重繪與視覺美化替換立繪。
+              </div>
+            </details>
+
+            <!-- 8. Mini (頭像縮圖) -->
+            <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30">
+              <summary class="px-4 py-3 flex items-center justify-between cursor-pointer select-none font-medium text-sm text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2">
+                  <span class="text-indigo-600 dark:text-indigo-400 font-mono">▸</span>
+                  <span>Mini（對話與隊伍欄位頭像縮圖）</span>
+                </span>
+                <span class="text-xs font-mono text-slate-500">女 1~327 / 男 1~113</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 border-t border-slate-200/70 dark:border-slate-800">
+                <p>與 <code class="font-mono">扩展立绘</code> 一一對應之小型方框頭像：</p>
+                <ul class="list-disc list-inside font-mono text-xs">
+                  <li>女性頭像：<span class="text-indigo-600 dark:text-indigo-400">DLwuman_1.png</span> 至 <span class="text-indigo-600 dark:text-indigo-400">DLwuman_327.png</span></li>
+                  <li>男性頭像：<span class="text-indigo-600 dark:text-indigo-400">DLman_1.png</span> 至 <span class="text-indigo-600 dark:text-indigo-400">DLman_113.png</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- 右側 5 欄：Lua API 模組清單 + 其他功能性目錄 (Items / UIRes) -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Lua API 模組卡片 -->
+          <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3.5">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Lua API 開發定義庫（58 檔）</h3>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">~3.18 MB</span>
+              </div>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">RES\LuaScripts\BlywdApi\*.lua</p>
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              此目錄包含《部落與彎刀》官方/社群完整 Lua 開發 API 綁定與 EmmyLua / LuaLS 智能提示定義檔，完整揭露遊戲底層架構：
+            </p>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="font-semibold text-slate-800 dark:text-slate-200 mb-1">1. xLua 與底層 C# / Unity 橋接</div>
+                <div class="flex flex-wrap gap-1.5 font-mono text-indigo-600 dark:text-indigo-400">
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">XLua</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">CSharp</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">System</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">CSGlobal</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">UnityEngine</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="font-semibold text-slate-800 dark:text-slate-200 mb-1">2. 漢家松鼠核心框架與戰鬥系統</div>
+                <div class="flex flex-wrap gap-1.5 font-mono text-emerald-700 dark:text-emerald-400">
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">HanFramework</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Battle</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="font-semibold text-slate-800 dark:text-slate-200 mb-1">3. UI 介面、動畫、響應式與雲端組件</div>
+                <div class="flex flex-wrap gap-1.5 font-mono text-amber-700 dark:text-amber-400">
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">FairyGUI</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">DG.Tweening</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">UniRx</span>
+                  <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">LeanCloud</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 其他功能資源目錄卡片 -->
+          <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-2.5">
+              其他功能性資產與目錄（UIRes / Items）
+            </h3>
+            <dl class="space-y-3 text-xs">
+              <div>
+                <dt class="font-mono font-semibold text-slate-800 dark:text-slate-200">RES\UIRes\UIplastic_atlas0.png &amp; UIplastic_fui.bytes</dt>
+                <dd class="text-slate-600 dark:text-slate-400 mt-0.5">自定義 FairyGUI 介面套件（包含圖集貼圖與二進位 UI 佈局定義）。</dd>
+              </div>
+              <div>
+                <dt class="font-mono font-semibold text-slate-800 dark:text-slate-200">RES\Items\武器类型_原\00_无.jpg ~ 10_杖.jpg</dt>
+                <dd class="text-slate-600 dark:text-slate-400 mt-0.5">全套 11 種武器分類 UI 圖示（從 00_无 到 10_杖）。</dd>
+              </div>
+              <div>
+                <dt class="font-mono font-semibold text-slate-800 dark:text-slate-200">RES\Items\火影模型_男 &amp; 火影模型_女</dt>
+                <dd class="text-slate-600 dark:text-slate-400 mt-0.5">與火影忍者角色立繪配套之 3D 角色模型貼圖資產。</dd>
+              </div>
+              <div>
+                <dt class="font-mono font-semibold text-slate-800 dark:text-slate-200">preview.jpg &amp; _MD5List.json</dt>
+                <dd class="text-slate-600 dark:text-slate-400 mt-0.5">根目錄之 Steam 創意工坊預覽圖與全模組檔案 MD5 校驗清冊。</dd>
+              </div>
+            </dl>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁二：AI 專用上下文匯出 (LLM-Ready XML / JSON / Prompt)               -->
+    <!-- ===================================================================== -->
+    <section id="tab-export" class="tab-panel hidden space-y-6">
+      <div class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200">
+          <strong>為什麼需要上下文壓縮匯出？</strong> 原始 600 行 PowerShell 清單會消耗超過 15,000+ Tokens 且充滿重複路徑前綴。以下三種格式已將其無損濃縮至 <strong>~700 Tokens</strong> 以內，並自動嵌入「0.04 MB 截斷警告」，可直接貼入任何 AI 對話框。
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- 格式 1：精簡 XML Context (<mod_structure>) -->
+        <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <header class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">1. 精簡 XML Context</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Claude / Gemini / GPT 最佳結構化輸入</p>
+            </div>
+            <button type="button" data-copy-target="export-xml-code" class="copy-code-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">
+              複製 XML
+            </button>
+          </header>
+          <pre id="export-xml-code" class="p-4 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-auto max-h-[460px] leading-relaxed select-all bg-slate-50/30 dark:bg-slate-950/50"></pre>
+        </article>
+
+        <!-- 格式 2：標準 JSON Manifest -->
+        <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <header class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">2. 標準 JSON Manifest</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">適合自動化腳本、RAG 索引或 API 呼叫</p>
+            </div>
+            <button type="button" data-copy-target="export-json-code" class="copy-code-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer">
+              複製 JSON
+            </button>
+          </header>
+          <pre id="export-json-code" class="p-4 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-auto max-h-[460px] leading-relaxed select-all bg-slate-50/30 dark:bg-slate-950/50"></pre>
+        </article>
+
+        <!-- 格式 3：AI 協作分析提示詞 (System Context Prompt) -->
+        <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+          <header class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">3. AI 協作分析提示詞</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">附帶配置表缺失診斷與 Mod 修改引導</p>
+            </div>
+            <button type="button" data-copy-target="export-prompt-code" class="copy-code-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+              複製 Prompt
+            </button>
+          </header>
+          <pre id="export-prompt-code" class="p-4 text-xs font-mono text-slate-800 dark:text-slate-200 overflow-auto max-h-[460px] leading-relaxed whitespace-pre-wrap select-all bg-slate-50/30 dark:bg-slate-950/50"></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁三：可篩選檔案明細與本地重新解析器 (Interactive Explorer & Parser)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-explorer" class="tab-panel hidden space-y-6">
+
+      <!-- 3.1 本地 PowerShell 清單重新解析器 (支援貼上或拖放 .txt / .csv) -->
+      <details class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <summary class="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 cursor-pointer select-none bg-slate-50/80 dark:bg-slate-800/50">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-indigo-600 text-white">PARSER</span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">匯入新 PowerShell 輸出檔案（支援拖放 .txt/.csv 或貼上文字即時重新解析）</h3>
+          </div>
+          <span class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">點擊展開匯入工具 ▾</span>
+        </summary>
+
+        <div class="p-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="p-3.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-xs text-slate-700 dark:text-slate-300 space-y-1.5">
+            <p class="font-semibold">💡 建議執行以下 PowerShell 指令，以取得無 <code class="font-mono">...</code> 截斷且包含 <code class="font-mono">&lt;0.04 MB</code> 小型配置檔的完整清單：</p>
+            <div class="flex items-center justify-between gap-2 bg-slate-900 text-emerald-300 font-mono p-2.5 rounded-lg overflow-x-auto">
+              <code id="ps-command-snippet" class="whitespace-nowrap">Get-ChildItem "E:\SteamLibrary\steamapps\workshop\content\1094520\3112931795" -Recurse -File | Select-Object Extension, @{N='Size_MB';E={[math]::Round($_.Length/1MB,4)}}, FullName | Export-Csv -Path "mod_full_list.csv" -NoTypeInformation -Encoding UTF8</code>
+              <button type="button" data-copy-target="ps-command-snippet" class="copy-code-btn shrink-0 px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs cursor-pointer">複製指令</button>
+            </div>
+          </div>
+
+          <div id="drop-zone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 text-center hover:border-indigo-500 dark:hover:border-indigo-400 transition">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-2">
+              將 PowerShell 匯出的 <code class="font-mono">.txt</code> 或 <code class="font-mono">.csv</code> 檔案拖放至此處，或點擊選擇檔案：
+            </p>
+            <input type="file" id="file-upload-input" accept=".txt,.csv,.log" class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-950 dark:file:text-indigo-300 hover:file:bg-indigo-100 cursor-pointer" />
+          </div>
+
+          <div class="space-y-2">
+            <label for="raw-paste-textarea" class="block text-xs font-medium text-slate-700 dark:text-slate-300">或直接貼上 PowerShell 文字輸出（支援 Format-Table 空格分隔與 Export-Csv 逗號分隔格式）：</label>
+            <textarea id="raw-paste-textarea" rows="5" placeholder="Extension  Size_MB  FullName&#10;.bundle    100.20   E:\SteamLibrary\steamapps\workshop\content\1094520\3112931795\_StreamingAssets\na#3f7omh61tl...&#10;.xlsx      0.02     E:\SteamLibrary\steamapps\workshop\content\1094520\3112931795\Excel\HeroConfig.xlsx" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="parser-status-text" class="text-xs text-slate-500 dark:text-slate-400">目前顯示內建代表性清單（涵蓋所有關鍵架構與分類樣本）。</span>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-reset-default" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">恢復預設清單</button>
+                <button type="button" id="btn-parse-text" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">解析並更新全站視圖</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3.2 多維度篩選器與檔案明細表 -->
+      <article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">檔案明細檢索器（File Manifest Explorer）</h3>
+            <span id="filter-result-count" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">顯示 0 筆記錄</span>
+          </div>
+
+          <!-- 篩選控制列 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="filter-ext" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">副檔名篩選 (Extension)</label>
+              <select id="filter-ext" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="ALL">全部副檔名 (ALL)</option>
+                <option value=".bundle">.bundle (Unity 資源包)</option>
+                <option value=".lua">.lua (BlywdApi 腳本)</option>
+                <option value=".png">.png (立繪 / 頭像 / 圖集)</option>
+                <option value=".jpg">.jpg (預覽圖 / 武器圖示)</option>
+                <option value=".json">.json (MD5 校驗清單)</option>
+                <option value=".manifest">.manifest (Bundle 清單)</option>
+                <option value=".bytes">.bytes (FairyGUI 定義)</option>
+                <option value="OTHER">其他 (<0.04MB 新增格式如 .xlsx/.xml)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-category" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">目錄與立繪分類 (Category)</label>
+              <select id="filter-category" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="ALL">全部分類 (ALL)</option>
+                <option value="Core">核心包與根目錄 (_StreamingAssets / _MD5List)</option>
+                <option value="LuaScripts">LuaScripts (BlywdApi 開發定義)</option>
+                <option value="扩展立绘">扩展立绘 (扩展立绘_女 / 扩展立绘_男)</option>
+                <option value="汉家立绘">汉家立绘 (汉家立绘_女 / 汉家立绘_男)</option>
+                <option value="火影忍者">火影忍者 (立繪與 3D 模型貼圖)</option>
+                <option value="勃兰登堡">勃兰登堡 (勃兰登堡_清 / 勃兰登堡_民)</option>
+                <option value="女流之辈">女流之辈_全</option>
+                <option value="原版立绘">原版立绘 (原版立绘_女 / 原版立绘_男)</option>
+                <option value="Mini">Mini (DLwuman / DLman 頭像縮圖)</option>
+                <option value="Items_UI">Items &amp; UIRes (武器圖示 / FairyGUI)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-keyword" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">關鍵字搜尋 (角色名 / API / 檔名)</label>
+              <input type="search" id="filter-keyword" placeholder="例如：曲玉、XLua、DLwu、Battle、武器..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 檔案清單表格 -->
+        <div class="overflow-x-auto max-h-[540px]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="sticky top-0 z-10 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+              <tr>
+                <th scope="col" class="py-2.5 px-4 font-semibold w-24">Extension</th>
+                <th scope="col" class="py-2.5 px-4 font-semibold text-right w-24">Size_MB</th>
+                <th scope="col" class="py-2.5 px-4 font-semibold w-36">語意分類</th>
+                <th scope="col" class="py-2.5 px-4 font-semibold">相對路徑 / FullName</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+              <!-- 由 JavaScript 動態渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- 語意化頁尾 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-8 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>
+      AI-Readable Semantic Knowledge Base · 《部落與彎刀》(Steam AppID: <code class="font-mono">1094520</code>) · Workshop ID: <code class="font-mono">3112931795</code>
+    </div>
+    <div class="font-mono">
+      JSON-LD &amp; #ai-structured-manifest Embedded
+    </div>
+  </footer>
+
+  <!-- 核心互動邏輯與資料處理腳本 -->
+  <script>
+    (function () {
+      'use strict';
+
+      const MOD_ROOT = 'E:\\SteamLibrary\\steamapps\\workshop\\content\\1094520\\3112931795\\';
+
+      // 代表性結構化檔案資料集（涵蓋原始 PowerShell 清單中所有核心檔案、Lua API 模組與九大立繪分類）
+      const DEFAULT_RECORDS = [
+        // 核心與根目錄檔案
+        { ext: '.bundle', size: 100.20, category: 'Core', path: '_StreamingAssets\\na#3f7omh61tl...' },
+        { ext: '.json', size: 0.30, category: 'Core', path: '_MD5List.json' },
+        { ext: '.manifest', size: 0.21, category: 'Core', path: '_StreamingAssets\\na#3f7omh61tl...' },
+        { ext: '.jpg', size: 0.18, category: 'Core', path: 'preview.jpg' },
+
+        // UIRes 與 Items
+        { ext: '.png', size: 1.42, category: 'Items_UI', path: 'RES\\UIRes\\UIplastic_atlas0.png' },
+        { ext: '.bytes', size: 0.04, category: 'Items_UI', path: 'RES\\UIRes\\UIplastic_fui.bytes' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\00_无.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\01_剑.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\02_刀.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\03_枪.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\04_锤.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\05_弓.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\06_琴.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\07_拳.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\08_暗器.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\09_书.jpg' },
+        { ext: '.jpg', size: 0.06, category: 'Items_UI', path: 'RES\\Items\\武器类型_原\\10_杖.jpg' },
+        { ext: '.png', size: 0.48, category: '火影忍者', path: 'RES\\Items\\火影模型_男\\Naruto_Model_Tex...' },
+        { ext: '.png', size: 0.46, category: '火影忍者', path: 'RES\\Items\\火影模型_女\\Sakura_Model_Tex...' },
+
+        // LuaScripts\BlywdApi (代表性 API 定義檔)
+        { ext: '.lua', size: 0.17, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\UnityEngine.lua' },
+        { ext: '.lua', size: 0.15, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\HanFramework.lua' },
+        { ext: '.lua', size: 0.12, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\FairyGUI.lua' },
+        { ext: '.lua', size: 0.11, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\Battle.lua' },
+        { ext: '.lua', size: 0.09, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\System.lua' },
+        { ext: '.lua', size: 0.08, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\CSharp.lua' },
+        { ext: '.lua', size: 0.07, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\CSGlobal.lua' },
+        { ext: '.lua', size: 0.07, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\DG.Tweening.lua' },
+        { ext: '.lua', size: 0.06, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\UniRx.lua' },
+        { ext: '.lua', size: 0.05, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\XLua.lua' },
+        { ext: '.lua', size: 0.05, category: 'LuaScripts', path: 'RES\\LuaScripts\\BlywdApi\\LeanCloud.lua' },
+
+        // 扩展立绘_女 & 扩展立绘_男
+        { ext: '.png', size: 1.16, category: '扩展立绘', path: 'RES\\...\\扩展立绘_女\\DLwu_001...' },
+        { ext: '.png', size: 0.94, category: '扩展立绘', path: 'RES\\...\\扩展立绘_女\\DLwu_042...' },
+        { ext: '.png', size: 0.78, category: '扩展立绘', path: 'RES\\...\\扩展立绘_女\\DLwu_189...' },
+        { ext: '.png', size: 0.55, category: '扩展立绘', path: 'RES\\...\\扩展立绘_男\\DLma_001...' },
+        { ext: '.png', size: 0.44, category: '扩展立绘', path: 'RES\\...\\扩展立绘_男\\DLma_068...' },
+
+        // 汉家立绘_女 & 汉家立绘_男
+        { ext: '.png', size: 0.85, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\曲玉...' },
+        { ext: '.png', size: 0.82, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\公孙...' },
+        { ext: '.png', size: 0.79, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\张月...' },
+        { ext: '.png', size: 0.76, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\凌雪...' },
+        { ext: '.png', size: 0.74, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\霓裳...' },
+        { ext: '.png', size: 0.72, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\桃花...' },
+        { ext: '.png', size: 0.71, category: '汉家立绘', path: 'RES\\...\\汉家立绘_女\\素玉...' },
+        { ext: '.png', size: 0.69, category: '汉家立绘', path: 'RES\\...\\汉家立绘_男\\男主...' },
+        { ext: '.png', size: 0.67, category: '汉家立绘', path: 'RES\\...\\汉家立绘_男\\李白...' },
+        { ext: '.png', size: 0.65, category: '汉家立绘', path: 'RES\\...\\汉家立绘_男\\辛弃...' },
+        { ext: '.png', size: 0.63, category: '汉家立绘', path: 'RES\\...\\汉家立绘_男\\苏轼...' },
+        { ext: '.png', size: 0.61, category: '汉家立绘', path: 'RES\\...\\汉家立绘_男\\慕容...' },
+
+        // 火影忍者_男 & 火影忍者_女
+        { ext: '.png', size: 0.64, category: '火影忍者', path: 'RES\\...\\火影忍者_男\\HYSm_01...' },
+        { ext: '.png', size: 0.62, category: '火影忍者', path: 'RES\\...\\火影忍者_男\\HYYm_01...' },
+        { ext: '.png', size: 0.60, category: '火影忍者', path: 'RES\\...\\火影忍者_女\\HYSw_01...' },
+        { ext: '.png', size: 0.59, category: '火影忍者', path: 'RES\\...\\火影忍者_女\\HYYw_01...' },
+
+        // 勃兰登堡_清 & 勃兰登堡_民
+        { ext: '.png', size: 0.58, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_清\\aman...' },
+        { ext: '.png', size: 0.57, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_清\\xihe...' },
+        { ext: '.png', size: 0.55, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_清\\quyu...' },
+        { ext: '.png', size: 0.52, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_民\\shen...' },
+        { ext: '.png', size: 0.50, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_民\\anho...' },
+        { ext: '.png', size: 0.49, category: '勃兰登堡', path: 'RES\\...\\勃兰登堡_民\\gong...' },
+
+        // 女流之辈_全
+        { ext: '.png', size: 0.54, category: '女流之辈', path: 'RES\\...\\女流之辈_全\\quyu...' },
+        { ext: '.png', size: 0.53, category: '女流之辈', path: 'RES\\...\\女流之辈_全\\huix...' },
+        { ext: '.png', size: 0.51, category: '女流之辈', path: 'RES\\...\\女流之辈_全\\tarv...' },
+        { ext: '.png', size: 0.48, category: '女流之辈', path: 'RES\\...\\女流之辈_全\\ayue...' },
+
+        // 原版立绘_女 & 原版立绘_男
+        { ext: '.png', size: 0.47, category: '原版立绘', path: 'RES\\...\\原版立绘_女\\Hero_F_01...' },
+        { ext: '.png', size: 0.45, category: '原版立绘', path: 'RES\\...\\原版立绘_男\\Hero_M_01...' },
+
+        // Mini 頭像縮圖
+        { ext: '.png', size: 0.05, category: 'Mini', path: 'RES\\...\\Mini\\DLwuman_1.png' },
+        { ext: '.png', size: 0.04, category: 'Mini', path: 'RES\\...\\Mini\\DLwuman_327.png' },
+        { ext: '.png', size: 0.05, category: 'Mini', path: 'RES\\...\\Mini\\DLman_1.png' },
+        { ext: '.png', size: 0.04, category: 'Mini', path: 'RES\\...\\Mini\\DLman_113.png' }
+      ];
+
+      let currentRecords = [...DEFAULT_RECORDS];
+      let isCustomDataset = false;
+
+      // 1. 生成 AI 專用匯出內容 (XML / JSON / Prompt)
+      function buildAIExports() {
+        const xmlText = `<mod_structure game="Sands of Salzaar (部落與彎刀)" app_id="1094520" workshop_id="3112931795">
+  <root_path>${MOD_ROOT}</root_path>
+  <data_caveats>
+    <caveat type="SIZE_TRUNCATION">清單依 Size_MB 降序排列並止於 0.04 MB (40KB)。小於 40KB 的關鍵數值/邏輯配置檔（如 .xlsx、.xml、小型 .lua 業務腳本）尚未出現在此清單中。</caveat>
+    <caveat type="PATH_TRUNCATION">原始資料由 PowerShell Format-Table 匯出，長檔名末尾以 '...' 省略。</caveat>
+  </data_caveats>
+  <asset_summary captured_files="~600" captured_size_mb="115.18">
+    <entry ext=".bundle" count="1" size_mb="100.20" path="_StreamingAssets\\na#3f7omh61tl..." role="Unity 主要打包資源包" />
+    <entry ext=".json" count="1" size_mb="0.30" path="_MD5List.json" role="全檔案 MD5 雜湊校驗清冊" />
+    <entry ext=".manifest" count="1" size_mb="0.21" path="_StreamingAssets\\na#3f7omh61tl..." role="AssetBundle 依賴清單" />
+    <entry ext=".bytes" count="1" size_mb="0.04" path="RES\\UIRes\\UIplastic_fui.bytes" role="FairyGUI 二進位介面佈局檔" />
+    <entry ext=".lua" count="58" size_mb="3.18" path="RES\\LuaScripts\\BlywdApi\\*.lua" role="xLua / C# / UnityEngine / HanFramework / Battle / FairyGUI / DOTween / UniRx / LeanCloud API 定義庫" />
+    <entry ext=".png/.jpg" count="538" size_mb="11.25" path="RES\\ &amp; preview.jpg" role="9大角色立繪庫、Mini頭像(女1~327/男1~113)、UI圖集、武器圖示(00_无~10_杖)、火影3D模型貼圖" />
+  </asset_summary>
+  <portrait_categories>
+    <category name="扩展立绘_女 / 扩展立绘_男" pattern="DLwu* / DLma*" max_mb="1.16 / 0.55" />
+    <category name="汉家立绘_女" characters="公孙,李佩,曲玉,张月,巫锦,玉真,追影,唐婉,枕徽,白衣,季璘,李香,桃花,上官,屈心,椿岁,铃兰,小师,凌雪,霓裳,杨妙,赵妽,西域,柳如,薛涛,寒烟,纪怜,翠袖,银珊,应怜,方情,小怜,邢若,严乐,女主,素玉" />
+    <category name="汉家立绘_男" characters="男主,张少,檀道,萧无,李白,辛弃,耶律,杨志,萨布,应稷,苏轼,王维,张良,陆游,托雷,田文,刘武,林冲,叶雨,慕容,文天,桑路,花镜,黄飞,惹尘,白楚" />
+    <category name="火影忍者_男 / 火影忍者_女" pattern="HYSm*, HYYm* / HYSw*, HYYw*" extra="RES\\Items\\火影模型_男 &amp; 火影模型_女" />
+    <category name="勃兰登堡_清 / 勃兰登堡_民" pattern="aman,xihe,quyu,tian,witc,jiny,yuny,shal,yesi / shen,anho,gong" />
+    <category name="女流之辈_全" pattern="quyu,anho,xihe,jiny,huix,tarv,tian,gong,tike,luow,aman,ling,ayue" />
+    <category name="原版立绘_女 / 原版立绘_男" role="原版角色高清替換立繪" />
+    <category name="Mini" pattern="DLwuman_1~327.png, DLman_1~113.png" />
+  </portrait_categories>
+</mod_structure>`;
+
+        const manifestScript = document.getElementById('ai-structured-manifest');
+        let jsonText = '';
+        try {
+          const parsed = JSON.parse(manifestScript.textContent);
+          jsonText = JSON.stringify(parsed, null, 2);
+        } catch (e) {
+          jsonText = manifestScript.textContent.trim();
+        }
+
+        const promptText = `你現在正在協助我分析《部落與彎刀》（Sands of Salzaar, Steam AppID: 1094520）的工作坊模組（Workshop ID: 3112931795）。
+
+【已知模組結構摘要】
+1. 根目錄：${MOD_ROOT}
+2. 引擎與腳本架構：基於 Unity + xLua + FairyGUI + HanFramework。在 RES\\LuaScripts\\BlywdApi\\ 目錄下附帶了完整的 58 個 Lua API 定義檔（涵蓋 XLua, CSharp, UnityEngine, HanFramework, Battle, FairyGUI, DG.Tweening, UniRx, LeanCloud）。
+3. 資源構成（已擷取 >= 0.04 MB 之約 600 個檔案，總計 ~115.18 MB）：
+   - _StreamingAssets\\na#3f7omh61tl... (.bundle 100.2 MB + .manifest 0.21 MB)
+   - _MD5List.json (0.30 MB，包含全模組檔案路徑與雜湊清單)
+   - RES\\UIRes\\ (UIplastic_atlas0.png 與 UIplastic_fui.bytes 自定義介面)
+   - RES\\Items\\ (武器类型_原 00_无~10_杖 圖示、火影模型_男/女 3D貼圖)
+   - 9 大角色立繪與頭像分類：扩展立绘(女DLwu/男DLma)、汉家立绘(女36+角/男26+角)、火影忍者(HYSm/HYYm/HYSw/HYYw)、勃兰登堡(清/民)、女流之辈_全、原版立绘(女/男)、Mini頭像(DLwuman_1~327, DLman_1~113)。
+
+【重要資料邊界與診斷提示（請務必遵守）】
+⚠️ 由於原始檔案清單依 Size_MB 降序排列並在 0.04 MB (40 KB) 處截斷，所有小於 40 KB 的核心配置檔案（例如 Excel 數值表 .xlsx、XML 角色/技能/任務設定檔 .xml、以及實際執行的中小型 .lua 業務腳本）目前尚未出現在清單中。
+⚠️ 若我接下來詢問「如何修改特定角色屬性、技能數值、招募條件或新增立繪綁定」，請先根據上述目錄結構說明需要檢查哪些小於 0.04 MB 的目錄（如 Excel、Config、Xml 或 LuaScripts 業務子目錄），或引導我提供 _MD5List.json / 完整 CSV 清單中的對應路徑。
+
+請確認你已理解上述 Mod 3112931795 的結構與資料截斷限制，並等待我的具體修改或分析問題。`;
+
+        document.getElementById('export-xml-code').textContent = xmlText;
+        document.getElementById('export-json-code').textContent = jsonText;
+        document.getElementById('export-prompt-code').textContent = promptText;
+      }
+
+      // 2. 複製文字通用函式 (相容 iFrame 環境)
+      function copyTextToClipboard(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || '已成功複製到剪貼簿！');
+        } catch (err) {
+          showToast('複製失敗，請手動選取複製。');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = msg;
+        banner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2800);
+      }
+
+      // 3. 分頁切換邏輯
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+
+          tabBtns.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('tab-active', 'border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400', 'font-semibold');
+            b.classList.add('text-slate-600', 'dark:text-slate-400', 'font-medium');
+          });
+
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('tab-active', 'border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-medium');
+
+          tabPanels.forEach(panel => {
+            if (panel.id === targetId) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. 目錄樹全部展開 / 收合
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        document.querySelectorAll('#portrait-tree-container details').forEach(d => d.open = true);
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        document.querySelectorAll('#portrait-tree-container details').forEach(d => d.open = false);
+      });
+
+      // 5. 檔案明細篩選與表格渲染
+      const filterExt = document.getElementById('filter-ext');
+      const filterCategory = document.getElementById('filter-category');
+      const filterKeyword = document.getElementById('filter-keyword');
+      const explorerTbody = document.getElementById('explorer-tbody');
+      const filterResultCount = document.getElementById('filter-result-count');
+
+      function inferCategory(relPath) {
+        const p = relPath.toLowerCase();
+        if (p.includes('luascripts') || p.includes('blywdapi')) return 'LuaScripts';
+        if (p.includes('扩展立绘')) return '扩展立绘';
+        if (p.includes('汉家立绘')) return '汉家立绘';
+        if (p.includes('火影')) return '火影忍者';
+        if (p.includes('勃兰登堡')) return '勃兰登堡';
+        if (p.includes('女流之辈')) return '女流之辈';
+        if (p.includes('原版立绘')) return '原版立绘';
+        if (p.includes('\\mini\\') || p.includes('dlwuman_') || p.includes('dlman_')) return 'Mini';
+        if (p.includes('uires') || p.includes('items')) return 'Items_UI';
+        if (p.includes('streamingassets') || p.includes('md5list') || p === 'preview.jpg') return 'Core';
+        return 'Other_Config';
+      }
+
+      function renderExplorerTable() {
+        const extVal = filterExt.value;
+        const catVal = filterCategory.value;
+        const kwVal = filterKeyword.value.trim().toLowerCase();
+
+        const knownExts = ['.bundle', '.lua', '.png', '.jpg', '.json', '.manifest', '.bytes'];
+
+        const filtered = currentRecords.filter(item => {
+          // 副檔名篩選
+          if (extVal !== 'ALL') {
+            if (extVal === 'OTHER') {
+              if (knownExts.includes(item.ext.toLowerCase())) return false;
+            } else if (item.ext.toLowerCase() !== extVal.toLowerCase()) {
+              return false;
+            }
+          }
+          // 分類篩選
+          if (catVal !== 'ALL' && item.category !== catVal) {
+            return false;
+          }
+          // 關鍵字搜尋
+          if (kwVal) {
+            const hay = `${item.ext} ${item.category} ${item.path}`.toLowerCase();
+            if (!hay.includes(kwVal)) return false;
+          }
+          return true;
+        });
+
+        const totalShown = filtered.length;
+        const displayList = filtered.slice(0, 300); // 防止超大 CSV 造成 DOM 卡頓
+
+        filterResultCount.textContent = isCustomDataset
+          ? `符合條件 ${totalShown} 筆（共匯入 ${currentRecords.length} 筆${totalShown > 300 ? '，顯示前 300 筆' : ''}）`
+          : `顯示 ${totalShown} 筆代表性樣本（對應原始清單 ~600 筆結構）`;
+
+        if (displayList.length === 0) {
+          explorerTbody.innerHTML = `<tr><td colspan="4" class="py-8 px-4 text-center font-sans text-slate-500 dark:text-slate-400">找不到符合篩選條件的檔案記錄，請嘗試放寬關鍵字或切換分類。</td></tr>`;
+          return;
+        }
+
+        const rowsHtml = displayList.map(r => {
+          const isSmallConfig = r.size < 0.04;
+          const badgeClass = isSmallConfig
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+            : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+
+          return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-2 px-4 font-semibold text-indigo-600 dark:text-indigo-400">${escapeHtml(r.ext || '(無)')}</td>
+            <td class="py-2 px-4 text-right ${isSmallConfig ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-700 dark:text-slate-300'}">${r.size.toFixed(r.size < 0.04 ? 4 : 2)}</td>
+            <td class="py-2 px-4 font-sans"><span class="px-2 py-0.5 rounded text-[11px] font-medium ${badgeClass}">${escapeHtml(r.category)}</span></td>
+            <td class="py-2 px-4 text-slate-700 dark:text-slate-300 break-all">${escapeHtml(r.path)}</td>
+          </tr>`;
+        }).join('');
+
+        explorerTbody.innerHTML = rowsHtml;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      filterExt.addEventListener('change', renderExplorerTable);
+      filterCategory.addEventListener('change', renderExplorerTable);
+      filterKeyword.addEventListener('input', renderExplorerTable);
+
+      // 6. 本地 PowerShell 輸出文字 / CSV 解析器
+      function parsePowerShellInput(rawText) {
+        const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsedRecords = [];
+
+        for (let line of lines) {
+          // 跳過表頭與分隔線
+          if (/^Extension\s+Size_MB/i.test(line) || /^"Extension","Size_MB"/i.test(line) || /^-+\s+-+/.test(line)) {
+            continue;
+          }
+
+          let ext = '';
+          let size = NaN;
+          let fullPath = '';
+
+          // 嘗試解析 CSV 格式: ".lua","0.05","E:\..."
+          if (line.includes(',')) {
+            const csvMatch = line.match(/^"?([^",]*)"?\s*,\s*"?([0-9.]+)"?\s*,\s*"?(.+?)"?$/);
+            if (csvMatch) {
+              ext = csvMatch[1].trim();
+              size = parseFloat(csvMatch[2]);
+              fullPath = csvMatch[3].trim();
+            }
+          }
+
+          // 若非 CSV，嘗試解析 PowerShell Format-Table 空白分隔格式: ".bundle  100.2  E:\..."
+          if (isNaN(size)) {
+            const ftMatch = line.match(/^(\.[a-zA-Z0-9_-]+)?\s+([0-9.]+)\s+(.+)$/);
+            if (ftMatch) {
+              ext = (ftMatch[1] || '').trim();
+              size = parseFloat(ftMatch[2]);
+              fullPath = ftMatch[3].trim();
+            }
+          }
+
+          if (!isNaN(size) && fullPath) {
+            // 去除常見 Mod 根目錄前綴以提升可讀性
+            const relPath = fullPath.replace(/^.*\\3112931795\\/i, '');
+            if (!ext && relPath.includes('.')) {
+              const dotIdx = relPath.lastIndexOf('.');
+              const candidate = relPath.slice(dotIdx);
+              if (!candidate.includes('\\') && !candidate.includes('...')) {
+                ext = candidate;
+              }
+            }
+            parsedRecords.push({
+              ext: ext || '(unknown)',
+              size: size,
+              category: inferCategory(relPath),
+              path: relPath
+            });
+          }
+        }
+
+        if (parsedRecords.length === 0) {
+          showToast('未能識別有效的 PowerShell 清單行，請確認包含 Size_MB 與路徑欄位。');
+          return;
+        }
+
+        // 依 Size_MB 降序排列
+        parsedRecords.sort((a, b) => b.size - a.size);
+        currentRecords = parsedRecords;
+        isCustomDataset = true;
+
+        // 更新頂部儀表板統計
+        const totalSize = parsedRecords.reduce((acc, cur) => acc + cur.size, 0);
+        const maxSize = parsedRecords[0].size;
+        const minSize = parsedRecords[parsedRecords.length - 1].size;
+        const hasSmallConfigs = parsedRecords.some(r => r.size < 0.04);
+
+        document.getElementById('stat-file-count').textContent = parsedRecords.length.toLocaleString();
+        document.getElementById('stat-total-size').textContent = totalSize.toFixed(2);
+        document.getElementById('stat-size-range').textContent = `範圍：${maxSize.toFixed(2)} MB → ${minSize.toFixed(minSize < 0.04 ? 4 : 2)} MB`;
+        document.getElementById('dataset-source-badge').textContent = `資料來源：使用者自訂匯入 (${parsedRecords.length} 筆)`;
+        document.getElementById('parser-status-text').textContent = `✅ 成功解析 ${parsedRecords.length} 筆檔案記錄！${hasSmallConfigs ? '已偵測到 < 0.04 MB 的小型配置檔案。' : ''}`;
+
+        // 同步更新副檔名統計表
+        updateExtensionSummaryTable(parsedRecords);
+        renderExplorerTable();
+        showToast(`已成功匯入並解析 ${parsedRecords.length} 筆檔案記錄！`);
+      }
+
+      function updateExtensionSummaryTable(records) {
+        const map = new Map();
+        for (const r of records) {
+          const key = r.ext.toLowerCase();
+          if (!map.has(key)) {
+            map.set(key, { ext: r.ext, count: 0, totalMb: 0, samplePath: r.path });
+          }
+          const entry = map.get(key);
+          entry.count += 1;
+          entry.totalMb += r.size;
+        }
+
+        const sortedExts = Array.from(map.values()).sort((a, b) => b.totalMb - a.totalMb);
+        const tbody = document.getElementById('ext-summary-tbody');
+        tbody.innerHTML = sortedExts.map(item => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-3 px-4 font-mono font-semibold text-indigo-600 dark:text-indigo-400">${escapeHtml(item.ext)}</td>
+            <td class="py-3 px-4 font-mono text-right">${item.count.toLocaleString()}</td>
+            <td class="py-3 px-4 font-mono text-right font-semibold">${item.totalMb.toFixed(2)} MB</td>
+            <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300 break-all">${escapeHtml(item.samplePath)}</td>
+            <td class="py-3 px-4 text-slate-700 dark:text-slate-300">由匯入清單動態統計之檔案類型</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('btn-parse-text').addEventListener('click', () => {
+        const text = document.getElementById('raw-paste-textarea').value;
+        parsePowerShellInput(text);
+      });
+
+      document.getElementById('btn-reset-default').addEventListener('click', () => {
+        location.reload();
+      });
+
+      // 檔案上傳與拖放事件
+      const fileInput = document.getElementById('file-upload-input');
+      const dropZone = document.getElementById('drop-zone');
+
+      function handleFileRead(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const content = e.target.result;
+          document.getElementById('raw-paste-textarea').value = content.slice(0, 20000) + (content.length > 20000 ? '\n... (完整內容已載入記憶體解析)' : '');
+          parsePowerShellInput(content);
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      fileInput.addEventListener('change', (e) => handleFileRead(e.target.files[0]));
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileRead(e.dataTransfer.files[0]);
+        }
+      });
+
+      // 7. 複製按鈕綁定
+      document.getElementById('btn-quick-copy-xml').addEventListener('click', () => {
+        const xml = document.getElementById('export-xml-code').textContent;
+        copyTextToClipboard(xml, '已一鍵複製精簡 XML Context，可直接貼給任何 AI！');
+      });
+
+      document.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = document.getElementById(targetId);
+          if (el) {
+            copyTextToClipboard(el.textContent, '已複製內容到剪貼簿！');
+          }
+        });
+      });
+
+      // 8. 深色 / 亮色模式切換 (預設跟隨系統或清晰亮色)
+      const themeToggleBtn = document.getElementById('btn-theme-toggle');
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+      }
+      themeToggleBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // 初始化頁面渲染
+      buildAIExports();
+      renderExplorerTable();
+    })();
+  </script>
+</body>
+</html>
